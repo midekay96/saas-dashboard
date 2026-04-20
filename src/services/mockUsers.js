@@ -1,0 +1,17 @@
+export const mockUsers = [
+  { id: 1, name: 'Alice Johnson', email: 'alice@example.com', role: 'Admin', status: 'Active', joined: '2024-01-12', avatar: 'A' },
+  { id: 2, name: 'Bob Smith', email: 'bob@example.com', role: 'User', status: 'Active', joined: '2024-02-08', avatar: 'B' },
+  { id: 3, name: 'Carol White', email: 'carol@example.com', role: 'User', status: 'Inactive', joined: '2024-02-20', avatar: 'C' },
+  { id: 4, name: 'David Brown', email: 'david@example.com', role: 'Editor', status: 'Active', joined: '2024-03-05', avatar: 'D' },
+  { id: 5, name: 'Eva Green', email: 'eva@example.com', role: 'User', status: 'Active', joined: '2024-03-18', avatar: 'E' },
+  { id: 6, name: 'Frank Miller', email: 'frank@example.com', role: 'Admin', status: 'Active', joined: '2024-04-02', avatar: 'F' },
+  { id: 7, name: 'Grace Lee', email: 'grace@example.com', role: 'User', status: 'Inactive', joined: '2024-04-15', avatar: 'G' },
+  { id: 8, name: 'Henry Wilson', email: 'henry@example.com', role: 'Editor', status: 'Active', joined: '2024-05-01', avatar: 'H' },
+  { id: 9, name: 'Iris Davis', email: 'iris@example.com', role: 'User', status: 'Active', joined: '2024-05-14', avatar: 'I' },
+  { id: 10, name: 'Jack Taylor', email: 'jack@example.com', role: 'User', status: 'Active', joined: '2024-06-03', avatar: 'J' },
+  { id: 11, name: 'Karen Moore', email: 'karen@example.com', role: 'Editor', status: 'Inactive', joined: '2024-06-20', avatar: 'K' },
+  { id: 12, name: 'Leo Martinez', email: 'leo@example.com', role: 'User', status: 'Active', joined: '2024-07-08', avatar: 'L' },
+  { id: 13, name: 'Mia Anderson', email: 'mia@example.com', role: 'Admin', status: 'Active', joined: '2024-07-22', avatar: 'M' },
+  { id: 14, name: 'Noah Thomas', email: 'noah@example.com', role: 'User', status: 'Inactive', joined: '2024-08-10', avatar: 'N' },
+  { id: 15, name: 'Olivia Jackson', email: 'olivia@example.com', role: 'User', status: 'Active', joined: '2024-08-28', avatar: 'O' },
+]
