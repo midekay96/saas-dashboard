@@ -1,54 +1,50 @@
-import { useState, useMemo } from 'react'
-import { mockUsers } from '../services/mockUsers'
+import { useState, useEffect } from 'react'
+import { usersAPI } from '../services/api'
 
 export function useUsers() {
-  const [search, setSearch] = useState('')
-  const [roleFilter, setRoleFilter] = useState('All')
-  const [sortField, setSortField] = useState('name')
-  const [sortDirection, setSortDirection] = useState('asc')
-  const [currentPage, setCurrentPage] = useState(1)
-  const usersPerPage = 5
+  const [users, setUsers] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
-  function handleSort(field) {
-    if (sortField === field) {
-      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc')
-    } else {
-      setSortField(field)
-      setSortDirection('asc')
+  useEffect(() => {
+    fetchUsers()
+  }, [])
+
+  const fetchUsers = async () => {
+    try {
+      setLoading(true)
+      const response = await usersAPI.getUsers()
+      setUsers(response.data)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
     }
   }
 
-  const filteredUsers = useMemo(() => {
-    return mockUsers
-      .filter((user) => {
-        const matchesSearch =
-          user.name.toLowerCase().includes(search.toLowerCase()) ||
-          user.email.toLowerCase().includes(search.toLowerCase())
-        const matchesRole = roleFilter === 'All' || user.role === roleFilter
-        return matchesSearch && matchesRole
-      })
-      .sort((a, b) => {
-        const valA = a[sortField]?.toLowerCase()
-        const valB = b[sortField]?.toLowerCase()
-        if (valA < valB) return sortDirection === 'asc' ? -1 : 1
-        if (valA > valB) return sortDirection === 'asc' ? 1 : -1
-        return 0
-      })
-  }, [search, roleFilter, sortField, sortDirection])
+  const deleteUser = async (userId) => {
+    try {
+      await usersAPI.deleteUser(userId)
+      setUsers(users.filter(u => u.id !== userId))
+    } catch (err) {
+      setError(err.message)
+    }
+  }
 
-  const totalPages = Math.ceil(filteredUsers.length / usersPerPage)
-  const paginatedUsers = filteredUsers.slice(
-    (currentPage - 1) * usersPerPage,
-    currentPage * usersPerPage
-  )
+  const updateUser = async (userId, data) => {
+    try {
+      await usersAPI.updateUser(userId, data)
+      setUsers(users.map(u => u.id === userId ? { ...u, ...data } : u))
+    } catch (err) {
+      setError(err.message)
+    }
+  }
 
   return {
-    users: paginatedUsers,
-    totalUsers: filteredUsers.length,
-    search, setSearch,
-    roleFilter, setRoleFilter,
-    sortField, sortDirection, handleSort,
-    currentPage, setCurrentPage,
-    totalPages,
+    users,
+    loading,
+    error,
+    deleteUser,
+    updateUser,
   }
 }

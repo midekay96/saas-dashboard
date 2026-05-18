@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { validateLoginForm } from '../utils/validation'
+import { DEMO_CREDENTIALS } from '../utils/constants'
 
 function Login() {
   const { login, error } = useAuth()
@@ -8,19 +10,26 @@ function Login() {
   const [form, setForm] = useState({ email: '', password: '' })
   const [loading, setLoading] = useState(false)
   const [showDemo, setShowDemo] = useState(false)
+  const [validationErrors, setValidationErrors] = useState({})
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
+    setValidationErrors({ ...validationErrors, [e.target.name]: '' })
   }
 
   async function handleSubmit(e) {
     e.preventDefault()
+
+    const errors = validateLoginForm(form.email, form.password)
+    if (Object.keys(errors).length > 0) {
+      setValidationErrors(errors)
+      return
+    }
+
     setLoading(true)
-    setTimeout(() => {
-      const success = login(form.email, form.password)
-      if (success) navigate('/')
-      setLoading(false)
-    }, 800)
+    const success = login(form.email, form.password)
+    if (success) navigate('/')
+    setLoading(false)
   }
 
   return (
@@ -45,8 +54,8 @@ function Login() {
           </button>
           {showDemo && (
             <div className="px-3 pb-3">
-              <p>Email: <span className="font-mono">admin@saas.com</span></p>
-              <p>Password: <span className="font-mono">admin123</span></p>
+              <p>Email: <span className="font-mono">{DEMO_CREDENTIALS.email}</span></p>
+              <p>Password: <span className="font-mono">{DEMO_CREDENTIALS.password}</span></p>
             </div>
           )}
         </div>
@@ -63,9 +72,15 @@ function Login() {
               value={form.email}
               onChange={handleChange}
               placeholder="admin@saas.com"
-              required
-              className="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className={`w-full border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 ${
+                validationErrors.email
+                  ? 'border-red-500 focus:ring-red-500'
+                  : 'border-gray-200 focus:ring-blue-500'
+              }`}
             />
+            {validationErrors.email && (
+              <p className="text-xs text-red-500 mt-1">{validationErrors.email}</p>
+            )}
           </div>
 
           <div>
@@ -78,9 +93,15 @@ function Login() {
               value={form.password}
               onChange={handleChange}
               placeholder="••••••••"
-              required
-              className="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className={`w-full border rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 ${
+                validationErrors.password
+                  ? 'border-red-500 focus:ring-red-500'
+                  : 'border-gray-200 focus:ring-blue-500'
+              }`}
             />
+            {validationErrors.password && (
+              <p className="text-xs text-red-500 mt-1">{validationErrors.password}</p>
+            )}
           </div>
 
           {error && (

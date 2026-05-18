@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext'
 
 const navItems = [
   { label: 'Dashboard', path: '/', icon: '📊' },
@@ -9,6 +10,8 @@ const navItems = [
 ]
 
 function Sidebar() {
+  const { user } = useAuth()
+
   return (
     <aside className="w-64 min-h-screen bg-gray-900 dark:bg-gray-950 text-white flex flex-col transition-colors">
 
@@ -42,11 +45,11 @@ function Sidebar() {
       <div className="p-4 border-t border-gray-700 dark:border-gray-800">
         <div className="flex items-center gap-3 px-2">
           <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-sm font-bold">
-            A
+            {user?.name?.charAt(0) || 'A'}
           </div>
           <div>
-            <p className="text-sm font-medium text-white">Admin User</p>
-            <p className="text-xs text-gray-400">admin@saas.com</p>
+            <p className="text-sm font-medium text-white">{user?.name || 'User'}</p>
+            <p className="text-xs text-gray-400">{user?.email || 'user@example.com'}</p>
           </div>
         </div>
       </div>
